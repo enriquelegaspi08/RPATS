@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Certificate of Indigency</title>
+    <style>
+        body {
+            font-family: "Poppins", sans-serif;
+            padding: 20px;
+            background-color: #f4f4f4;
+        }
+
+        header {
+            display: flex;
+            align-items: flex-end;
+            justify-content: space-between;
+            margin-bottom: 20px;
+            background-color: #2f52a3;
+        }
+
+        header h1 {
+            font-size: 50px;
+            color: #ffffff;
+            margin: 0;
+        }
+
+        *,
+        *:before,
+        *:after {
+            padding: 0;
+            margin: 0;
+            box-sizing: border-box;
+        }
+
+        nav {
+            height: auto;
+            width: auto;
+            display: flex;
+            margin: 50px;
+        }
+
+        nav a {
+            position: relative;
+            text-decoration: none;
+            font-size: 18px;
+            letter-spacing: 0.5px;
+            color: rgb(0, 0, 0);
+        }
+
+        nav a:after {
+            content: "";
+            position: absolute;
+            background-color: rgb(43, 43, 153);
+            height: 3px;
+            width: 0;
+            left: 0;
+            bottom: -10px;
+            transition: 0.3s;
+        }
+
+        nav a:hover:after {
+            width: 100%;
+        }
+
+        nav a:hover {
+            color: #2f52a3;
+        }
+        .container {
+            max-width: 600px;
+            margin: 50px auto;
+            background-color: #fff;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+        }
+        h2 {
+            text-align: center;
+        }
+        form {
+            display: flex;
+            flex-direction: column;
+        }
+        label {
+            margin-top: 10px;
+        }
+        input, select, button {
+            padding: 10px;
+            margin-top: 5px;
+        }
+        button {
+            background-color: #2f52a3;
+            color: white;
+            border: none;
+            margin-top: 30px;
+            font-size: 18px;
+        }
+        button:hover {
+            background-color: #007bff;
+        }
+        .popup {
+            display: none;
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            background-color: white;
+            padding: 20px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+            border-radius: 10px;
+        }
+        .popup button {
+            background-color: #2f52a3;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+        }
+    </style>
+    <script>
+        function showPopup() {
+            event.preventDefault();
+            document.getElementById('popup').style.display = 'block';
+        }
+        function closePopup() {
+            window.location.href = 'services.html';
+        }
+    </script>
+</head>
+<body>
+    <header>
+        <marquee><h1>ASENSO AMBLONG!</h1></marquee>
+    </header>
+
+    <nav>
+        <a href="services.html">← Back</a>
+    </nav>
+
+<div class="container">
+    <h2>Certificate of Indigency Request</h2>
+    <form action="generate_indigency.php" method="post" onsubmit="showPopup()">
+        <label for="name">Name:</label>
+        <input type="text" name="name" required>
+
+        <label for="age">Age:</label>
+        <input type="number" name="age" required>
+
+        <label for="civil_status">Civil Status:</label>
+        <select name="civil_status" required>
+            <option value="Single">Single</option>
+            <option value="Married">Married</option>
+            <option value="Widowed">Widowed</option>
+            <option value="Separated">Separated</option>
+        </select>
+
+        <label for="zone">Address</label>
+        <select name="zone" required>
+            <option value="Zone 1">Zone 1, Ambolonng, Aroroy, Masbate</option>
+            <option value="Zone 2">Zone 2, Ambolonng, Aroroy, Masbate</option>
+            <option value="Zone 3">Zone 3, Ambolonng, Aroroy, Masbate</option>
+            <option value="Zone 4">Zone 4, Ambolonng, Aroroy, Masbate</option>
+            <option value="Zone 5">Zone 5, Ambolonng, Aroroy, Masbate</option>
+            <option value="Zone 6">Zone 6, Ambolonng, Aroroy, Masbate</option>
+        </select>
+
+        <label for="purpose">Purpose:</label>
+        <select name="purpose" required>
+            <option value="Philhealth">Philhealth</option>
+            <option value="Student Assistance">Student Assistance</option>
+        </select>
+
+        <button type="submit">Generate Certificate</button>
+    </form>
+</div>
+
+<div class="popup" id="popup">
+    <p>Your request has been submitted successfully!</p>
+    <button onclick="closePopup()">OK</button>
+</div>
+
+</body>
+</html>
