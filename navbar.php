@@ -120,8 +120,8 @@
         font-family: 'Montserrat', sans-serif;
         background-color: #f4f4f4;
         color: #121111;
-        padding: 30px 0;
-        margin-top: 65px; /* replaces fixed margin */
+        padding: 20px 0;
+        margin-top: 55px; /* replaces fixed margin */
     }
 
     footer p {

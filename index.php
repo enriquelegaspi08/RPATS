@@ -7,7 +7,7 @@ session_start(); // Always start session before any output
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Welcome to Barangay Ambolong!</title>
+    <title>RPATS - Aroroy</title>
 
     <!-- Bootstrap CSS CDN -->
     <link href="css/bootstrap.min.css" rel="stylesheet">
@@ -99,44 +99,6 @@ session_start(); // Always start session before any output
             <div class="col-md-3 vission">
                 <h2>Vision</h2>
                 <p>Barangay Ambolong envisions a peaceful progressive, and resilient community where every resident enjoys equitable opportunities for growth and development. We aspire to be a model barangay Ambolong in the Municipality of Aroroy where the spirit of unity, environmental stewardship and cultural heritage thrives, fostering a sustainable and inclusive future for all.</p>
-            </div>
-        </div>
-    </div>
-
-    <!-- Contact Section -->
-    <div class="container-fluid contact-us my-3" id="contact">
-        <div class="row justify-content-center">
-            <div class="col-md-6 chat-container border rounded shadow-sm">
-                <div class="chat-header bg-primary text-white p-2 rounded-top">
-                    💬 Leave Us a Message
-                </div>
-                <div class="chat-messages p-3" id="chatMessages" style="height: 300px; overflow-y: auto; background: #f9f9f9;">
-                    <div class="message staff-message mb-2 text-start">👩‍💼 Hello! How can we assist you today?</div>
-                </div>
-                <div class="chat-input d-flex p-2 border-top">
-                    <input type="text" class="form-control" id="userMessage" placeholder="Type your message...">
-                    <button class="btn btn-primary ms-2" onclick="sendMessage()">Send</button>
-                </div>
-            </div>
-
-            <div class="col-md-4 contact-via mt-md-0">
-                <div class="contact-header">Or Contact Us Via:</div>
-                <div class="contact-item">
-                    <img src="icons/email.png" alt="Email Icon">
-                    <a href="mailto:barangay@email.com">barangay.ambolong@email.com</a>
-                </div>
-                <div class="contact-item">
-                    <img src="icons/facebook.png" alt="Facebook Icon">
-                    <a href="https://facebook.com/yourbarangay" target="_blank">facebook.com/barangay-ambolong</a>
-                </div>
-                <div class="contact-item">
-                    <img src="icons/instagram.png" alt="Instagram Icon">
-                    <a href="https://instagram.com/yourbarangay" target="_blank">instagram.com/barangay-ambolong</a>
-                </div>
-                <div class="contact-item">
-                    <img src="icons/contact-us.png" alt="Phone Icon">
-                    <a href="tel:+639123456789">+639123456789</a>
-                </div>
             </div>
         </div>
     </div>
