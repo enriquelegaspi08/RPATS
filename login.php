@@ -357,8 +357,6 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
 		</div>
 	</div>
 
-    <?php include 'footer.php';?>
-
     <script src="js/bootstrap.bundle.min.js"></script>
 
 	<!-- JS toggle logic -->

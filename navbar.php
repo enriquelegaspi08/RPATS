@@ -69,7 +69,7 @@
     }
 
     nav img {
-        height: 60px;
+        height: 40px;
         width: auto;
     }
 
@@ -113,19 +113,6 @@
     /* Expand the line from CENTER to LEFT and RIGHT */
     nav a:hover:after {
         width: 100%;
-    }
-
-    /* FOOTER */
-    footer {
-        font-family: 'Montserrat', sans-serif;
-        background-color: #f4f4f4;
-        color: #121111;
-        padding: 20px 0;
-        margin-top: 55px; /* replaces fixed margin */
-    }
-
-    footer p {
-        margin-bottom: 0;
     }
 
 </style>

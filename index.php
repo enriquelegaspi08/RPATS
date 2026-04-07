@@ -40,57 +40,71 @@ session_start(); // Always start session before any output
         <div class="row justify-content-center text-center">
             <div class="col-md-3 mission">
                 <h2>Mission</h2>
-                <p>Barangay Ambolong is commited to promoting the welfare of its residents by delivering efficient and transparent governance. We strive to enhance the quality of life through the implementation of sustainable programs and services that prioritize health, education, economic development, and environmental protection. By fostering active community participation and ensuring that gender equality and social justice are at the forefront of our initiatives, we aim to create a harmonious and empowered community.</p>
+                <p>We, the Municipal Assessor's Office, are committed to providing reliable and equitable property assessment services.  Through professional integrity, advance technology, and community engagement, we aim to ensure accurate valuation, facilitate efficient tax administration, and contribute to the municipality's economic growth and social progress.</p>
             </div>
 
             <div class="col-md-6 slider-container">
-                <h2>Barangay Officials</h2>
+                <h2>MASSO Office Personnel</h2>
                 <div class="slider" id="slider">
                     <div class="official-card">
-                        <img src="Barangay Officials/captain.png" alt="Barangay Captain">
-                        <div class="position">Barangay Captain</div>
-                        <div>Aldrin Calo</div>
+                        <img src="Personnel Photos/Engr.Rex.png" alt="Municipal Assessor">
+                        <div class="position"><b>Engr. Rex R. Codilla, REA</b></div>
+                        <div>Municipal Assessor</div>
                     </div>
                     <div class="official-card">
-                        <img src="Barangay Officials/kagawad1.png" alt="Kagawad 1">
-                        <div class="position">Kagawad</div>
-                        <div>Adrian D. Calo</div>
+                        <img src="Personnel Photos/marius.jpg" alt="Asst. Municipal Assessor">
+                        <div class="position"><b>Marius B. Dela Cruz, REA</b></div>
+                        <div>Asst. Municipal Assessor</div>
+                        
                     </div>
                         <div class="official-card">
-                        <img src="Barangay Officials/kagawad2.png" alt="Kagawad 2">
-                        <div class="position">Kagawad</div>
-                        <div>Mar E. Danao</div>
+                        <img src="Personnel Photos/henry.jpg" alt="Taxmapper I">
+                        <div class="position"><b>Henry C. Lim, Jr., REA</b></div>
+                        <div>Taxmapper I</div>
+                        
                     </div>            
                     <div class="official-card">
-                        <img src="Barangay Officials/kagawad3.png" alt="Kagawad 3">
-                        <div class="position">Kagawad</div>
-                        <div>Darel P. Alburo</div>
+                        <img src="Personnel Photos/fhereen.jpg" alt="Draftsman I">
+                        <div class="position"><b>Fhereen J. Lim</b></div>
+                        <div>Draftsman I</div>
+                        
                     </div>            
                     <div class="official-card">
-                        <img src="Barangay Officials/kagawad4.png" alt="Kagawad 4">
-                        <div class="position">Kagawad</div>
-                        <div>Rey P. Yamson</div>
+                        <img src="Personnel Photos/marissa.jpg" alt="Taxmapping Aide">
+                        <div class="position"><b>Marissa M. Mariano</b></div>
+                        <div>Taxmapping Aide</div>
+                        
                     </div>            
                     <div class="official-card">
-                        <img src="Barangay Officials/kagawad5.png" alt="Kagawad 5">
-                        <div class="position">Kagawad</div>
-                        <div>Alex Cedillo</div>
+                        <img src="Personnel Photos/Enrique.jpg" alt="LAOO III">
+                        <div class="position"><b>Enrique O. Legaspi, Jr.</b></div>
+                        <div>LAOO III</div>
+                        
                     </div>            
                     <div class="official-card">
-                        <img src="Barangay Officials/kagawad6.png" alt="Kagawad 6">
-                        <div class="position">Kagawad</div>
-                        <div>Fortunata C. Tariman</div>
+                        <img src="Personnel Photos/rene.jpg" alt="Assessment Clerk III">
+                        <div class="position"><b>Renerio S. Cortes</b></div>
+                        <div>Assessment Clerk III</div>
+                        
                     </div>            
                     <div class="official-card">
-                        <img src="Barangay Officials/kagawad8.png" alt="Kagawad 7">
-                        <div class="position">Kagawad</div>
-                        <div>Ronaldo C. Toress</div>
+                        <img src="Personnel Photos/jen.jpg" alt="Office Aide">
+                        <div class="position"><b>Jennifer E. Berja</b></div>
+                        <div>Office Aide</div>
+                        
                     </div>            
                     <div class="official-card">
-                        <img src="Barangay Officials/kagawad7.png" alt="SK Chairman">
-                        <div class="position">SK Chairman</div>
-                        <div>Kyle Joery S. Dela Peña</div>
+                        <img src="Personnel Photos/jack.jpg" alt="Office Aide">
+                        <div class="position"><b>Jackie Lou M. Domalaon</b></div>
+                        <div>Office Aide</div>
+                        
                     </div>
+                    <div class="official-card">
+                        <img src="Personnel Photos/megz.jpg" alt="Office Aide">
+                        <div class="position"><b>Miguela O. Inopia</b></div>
+                        <div>Office Aide</div>
+                        
+                    </div> 
                 </div>
                 <button class="arrow left" onclick="moveSlide(-1)">&#10094;</button>
                 <button class="arrow right" onclick="moveSlide(1)">&#10095;</button>
@@ -98,7 +112,7 @@ session_start(); // Always start session before any output
 
             <div class="col-md-3 vission">
                 <h2>Vision</h2>
-                <p>Barangay Ambolong envisions a peaceful progressive, and resilient community where every resident enjoys equitable opportunities for growth and development. We aspire to be a model barangay Ambolong in the Municipality of Aroroy where the spirit of unity, environmental stewardship and cultural heritage thrives, fostering a sustainable and inclusive future for all.</p>
+                <p>To be a leader in property assessment and valuation, promoting fairness, accuracy, and transparency in support of equitable taxation and sustainabie development for the Municipality of Aroroy.</p>
             </div>
         </div>
     </div>

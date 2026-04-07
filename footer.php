@@ -28,3 +28,17 @@
         <p>&copy; 2025 Barangay Ambolong. All Rights Reserved.</p>
     </div>
 </footer>
+
+<style>
+    footer {
+        font-family: 'Montserrat', sans-serif;
+        background-color: #f4f4f4;
+        color: #121111;
+        padding: 20px 0;
+        margin-top: 55px; /* replaces fixed margin */
+    }
+
+    footer p {
+        margin-bottom: 0;
+    }
+</style>

@@ -1,6 +1,6 @@
 <?php
 $host = 'localhost';
-$db   = 'bards'; // change to your DB name
+$db   = 'rpats_aroroy'; // change to your DB name
 $user = 'root';
 $pass = ''; // or your MySQL password
 $charset = 'utf8mb4';

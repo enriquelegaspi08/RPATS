@@ -472,7 +472,6 @@ session_start(); // Always start session before any output
 
     </main>
 
-    <?php include 'footer.php' ?>
     <script src="js/bootstrap.bundle.min.js"></script>
 
     <script>
