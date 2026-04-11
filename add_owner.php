@@ -10,14 +10,14 @@ if (!isset($_SESSION['account_type']) || $_SESSION['account_type'] !== 'admin') 
 
 // Check if form is submitted via POST
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
-    $owner          = trim($_POST['owner']);
     $ownerLName     = trim($_POST['ownerLName']);
     $ownerFName     = trim($_POST['ownerFName']);
+    $owner          = $ownerLName . ", " . $ownerFName;
     $address1       = trim($_POST['address1']);
     $telno1         = trim($_POST['telno1']);
-    $admin          = trim($_POST['admin']);
     $adminLName     = trim($_POST['adminLName']);
     $adminFName     = trim($_POST['adminFName']);
+    $admin          = $adminLName . ", " . $adminFName;
     $address2       = trim($_POST['address2']);
     $telno2         = trim($_POST['telno2']);
 
@@ -29,12 +29,14 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $newResidentId = $lastId + 1;
 
     // Simple validation
-    if (!$last_name || !$first_name || !$birthdate || !$sex || !$zone) {
+    if (!$ownerLName || !$address1) {
         // If something required is missing
         $_SESSION['error'] = "Missing required fields.";
-        header("Location: residents.php");
+        header("Location: owners.php");
         exit;
     }
+
+
 
     try {
         $stmt = $pdo->prepare("INSERT INTO owners 

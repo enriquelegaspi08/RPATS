@@ -26,15 +26,13 @@ session_start(); // Always start session before any output
 
         h2 {
             text-align: center;
-            margin-bottom: 40px;
-            color: #2f52a3;
         }
 
         .service-button {
             width: 100%;
             padding: 20px;
             font-size: 16px;
-            background-color: #2f52a3;
+            background-color: #0d6efd;
             color: #fff;
             border: none;
             border-radius: 10px;
@@ -60,7 +58,22 @@ session_start(); // Always start session before any output
     <?php include 'navbar.php' ?>
 
     <main class="flex-grow-1">
-        <h2 class="pt-2">Request Document</h2>
+        <!-- <h2 class="pt-2">Request Document</h2> -->
+        <div class="d-flex justify-content-between align-items-center mb-3">
+            <div class="col-md-6">
+                <h2>Request Document</h2>
+            </div>
+            <div class="col-md-6">
+                <!-- Admin-only Button -->
+                <?php if (isset($_SESSION['account_type']) && $_SESSION['account_type'] === 'admin'): ?>
+                    <div class="col-md-12 text-center mt-4">
+                        <a href="view_requests.php" class="btn btn-success px-5 py-2 mb-5">
+                            View Requests
+                        </a>
+                    </div>
+                <?php endif; ?>
+            </div>
+        </div>
 
         <?php if (isset($_GET['success'])): ?>
             <div class="alert alert-success text-center my-3">
@@ -68,46 +81,48 @@ session_start(); // Always start session before any output
             </div>
         <?php endif; ?>
 
-        <!-- Admin-only Button -->
-        <?php if (isset($_SESSION['account_type']) && $_SESSION['account_type'] === 'admin'): ?>
-            <div class="col-md-12 text-center mt-4">
-                <a href="view_requests.php" class="btn btn-primary px-5 py-2 mb-5">
-                    View Requests
-                </a>
-            </div>
-        <?php endif; ?>
+        
 
         <div class="container">
             <div class="row g-3">
                 <!-- Service Buttons -->
                 <div class="offset-md-2 col-md-4">
-                    <button class="service-button" data-bs-toggle="modal" data-bs-target="#modalIndigency">Barangay Indigency</button>
+                    <button class="service-button" data-bs-toggle="modal" data-bs-target="#modalNoProperty">Certificate of No Property</button>
                 </div>
                 <div class="col-md-4">
-                    <button class="service-button" data-bs-toggle="modal" data-bs-target="#modalClearance">Barangay Clearance</button>
+                    <button class="service-button" data-bs-toggle="modal" data-bs-target="#modalClearance">Certificate of Property Ownership</button>
                 </div>
                 <div class="offset-md-2 col-md-4">
-                    <button class="service-button" data-bs-toggle="modal" data-bs-target="#modalID">Barangay Identification (Resident I.D.)</button>
+                    <button class="service-button" data-bs-toggle="modal" data-bs-target="#modalID">Real Property Payment Clearance</button>
                 </div>
                 <div class="col-md-4">
-                    <button class="service-button" data-bs-toggle="modal" data-bs-target="#modalRecommendation">Barangay Recommendation</button>
+                    <button class="service-button" data-bs-toggle="modal" data-bs-target="#modalRecommendation">Certificate of No Improvement</button>
                 </div>
                 <div class="offset-md-2 col-md-4">
-                    <button class="service-button" data-bs-toggle="modal" data-bs-target="#modalDeath">Certificate of Death</button>
+                    <button class="service-button" data-bs-toggle="modal" data-bs-target="#modalDeath">Certificate of Improvement</button>
                 </div>
                 <div class="col-md-4">
-                    <button class="service-button" data-bs-toggle="modal" data-bs-target="#modalCertification">Barangay Certification</button>
+                    <button class="service-button" data-bs-toggle="modal" data-bs-target="#modalCertification">Certificate of Landholdings</button>
+                </div>
+                <div class="offset-md-2 col-md-4">
+                    <button class="service-button" data-bs-toggle="modal" data-bs-target="#modalDeath">Certificate of No Dispute (For Bailbond)</button>
+                </div>
+                <div class="col-md-4">
+                    <button class="service-button" data-bs-toggle="modal" data-bs-target="#modalCertification">Bailbond 2nd Indorsement</button>
+                </div>
+                <div class="offset-md-4 col-md-4">
+                    <button class="service-button" data-bs-toggle="modal" data-bs-target="#modalCertification">Certification for Business Permit Application</button>
                 </div>
             </div>
         </div>
 
         <!-- Barangay Indigency Modal -->
-        <div class="modal fade" id="modalIndigency" tabindex="-1">
+        <div class="modal fade" id="modalNoProperty" tabindex="-1">
             <div class="modal-dialog">
                 <div class="modal-content">
                     <form action="submit_request.php" method="POST">
                         <div class="modal-header">
-                            <h5 class="modal-title">Barangay Indigency</h5>
+                            <h5 class="modal-title">Certificate of No Property</h5>
                             <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
                         </div>
                         <div class="modal-body">
@@ -117,37 +132,64 @@ session_start(); // Always start session before any output
                                 <input type="text" class="form-control" name="full_name" required>
                             </div>
                             <div class="mb-3">
-                                <label class="form-label">Age</label>
-                                <input type="text" class="form-control" name="age" required>
-                            </div>
-                            <div class="mb-3">
-                                <label class="form-label">Civil Status:</label>
-                                <select class="form-control" name="civil_status" placeholder="Click to Select" required>
-                                    <option value="" disabled selected>Click to Select</option>
-                                    <option value="Single">Single</option>
-                                    <option value="Married">Married</option>
-                                    <option value="Widowed">Widowed</option>
-                                    <option value="Separated">Separated</option>
-                                </select>
-                            </div>
-                            <div class="mb-3">
-                                <label class="form-label">Address</label>
+                                <label class="form-label">Barangay</label>
                                 <select class="form-control" name="zone" required>
                                     <option value="" disabled selected>Click to Select</option>
-                                    <option value="Zone 1">Zone 1, Ambolong, Aroroy, Masbate</option>
-                                    <option value="Zone 2">Zone 2, Ambolong, Aroroy, Masbate</option>
-                                    <option value="Zone 3">Zone 3, Ambolong, Aroroy, Masbate</option>
-                                    <option value="Zone 4">Zone 4, Ambolong, Aroroy, Masbate</option>
-                                    <option value="Zone 5">Zone 5, Ambolong, Aroroy, Masbate</option>
-                                    <option value="Zone 6">Zone 6, Ambolong, Aroroy, Masbate</option>
+                                    <option value="Poblacion">Poblacion</option>
+                                    <option value="Ambolong">Ambolong</option>
+                                    <option value="Amoroy">Amoroy</option>
+                                    <option value="Amotag">Amotag</option>
+                                    <option value="Baga-uma">Baga-uma</option>
+                                    <option value="Balawing">Balawing</option>
+                                    <option value="Balete">Balete</option>
+                                    <option value="Bangon">Bangon</option>
+                                    <option value="Cabangcalan">Cabangcalan</option>
+                                    <option value="Cabas-an">Cabas-an</option>
+                                    <option value="Calanay">Calanay</option>
+                                    <option value="Capsay">Capsay</option>
+                                    <option value="Concepcion">Concepcion</option>
+                                    <option value="Dayhagan">Dayhagan</option>
+                                    <option value="Don Pablo Dela Rosa">Don Pablo Dela Rosa</option>
+                                    <option value="Gumahang">Gumahang</option>
+                                    <option value="Jaboyo-an">Jaboyo-an</option>
+                                    <option value="Lanang">Lanang</option>
+                                    <option value="Luy-a">Luy-a</option>
+                                    <option value="Macabug">Macabug</option>
+                                    <option value="Malubi">Malubi</option>
+                                    <option value="Manamoc">Manamoc</option>
+                                    <option value="Managa-naga">Managa-naga</option>
+                                    <option value="Mariposa">Mariposa</option>
+                                    <option value="Mataba">Mataba</option>
+                                    <option value="Matalang-talang">Matalang-talang</option>
+                                    <option value="Matongog">Matongog</option>
+                                    <option value="Nabongsuran">Nabongsuran</option>
+                                    <option value="Pangle">Pangle</option>
+                                    <option value="Panique">Panique</option>
+                                    <option value="Pinana-an">Pinana-an</option>
+                                    <option value="Puro">Puro</option>
+                                    <option value="San Agustin">San Agustin</option>
+                                    <option value="San Isidro">San Isidro</option>
+                                    <option value="Sawang">Sawang</option>
+                                    <option value="Syndicate">Syndicate</option>
+                                    <option value="Talaba-an">Talaba-an</option>
+                                    <option value="Talib">Talib</option>
+                                    <option value="Tigbao">Tigbao</option>
+                                    <option value="Tinago">Tinago</option>
+                                    <option value="Tinigban">Tinigban</option>
                                 </select>
+                            </div>
+                            <div class="mb-3">
+                                <label class="form-label">O.R. No.</label>
+                                <input type="text" class="form-control" name="or_no" required>
                             </div>
                             <div class="mb-3">
                                 <label class="form-label">Purpose:</label>
                                 <select class="form-control" name="purpose" required>
                                     <option value="" disabled selected>Click to Select</option>
                                     <option value="Financial Assistance">Financial Assistance</option>
-                                    <option value="Supporting Document">Supporting Document</option>
+                                    <option value="Medical Assistance">Medical Assistance</option>
+                                    <option value="Scholarship Application">Scholarship Application</option>
+                                    <option value="to whatever purpose this may serve">Any Purpose</option>
                                 </select>
                             </div>
                         </div>

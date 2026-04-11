@@ -2,7 +2,7 @@
 <nav class="navbar bg-primary navbar-expand-lg p-1">
     <div class="container-fluid d-flex align-items-center justify-content-between flex-wrap">
         <!-- Logo -->
-        <img src="photos/LGU logo.png" alt="Logo" height="40" />
+        <img src="photos/LGU logo.png" alt="Logo" height="50" />
 
         <!-- Toggler button (hamburger menu) -->
         <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarMenu"
@@ -19,18 +19,18 @@
                     </a>
                 </li>
                 <li class="nav-item">
-                    <a class="nav-link d-flex align-items-center gap-2" href="#contact">
+                    <a class="nav-link d-flex align-items-center gap-2" href="records.php">
                         <img src="icons/database.png" alt="Contact"> RECORDS
                     </a>
                 </li>
                 <li class="nav-item">
                     <a class="nav-link d-flex align-items-center gap-2" href="services.php">
-                        <img src="icons/services.png" alt="Services"> ASSESSMENT
+                        <img src="icons/services.png" alt="Services"> FRONTLINE SERVICES
                     </a>
                 </li>
                 <?php if (isset($_SESSION['account_type']) && $_SESSION['account_type'] === 'admin'): ?>
-                    <a class="nav-link d-flex align-items-center gap-2" href="residents.php">
-                        <img src="icons/entities.png" alt="Residents"> ENTITIES
+                    <a class="nav-link d-flex align-items-center gap-2" href="owners.php">
+                        <img src="icons/entities.png" alt="Owners"> ENTITIES
                     </a>
                 <?php endif; ?>
                 <!-- Login / Logout Button -->

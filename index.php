@@ -25,9 +25,9 @@ session_start(); // Always start session before any output
     <!-- Welcome Card -->
     <div class="card1 bg-primary">
         <div class="flex-fill">
-            <h1 class="text-center text-light pt-2">REAL PROPERTY ASSESSMENT and TAXATION SYSTEM (RPATS)</h1>
+            <h1 class="text-center text-light pt-2">ENHANCED REAL PROPERTY ASSESSMENT and TAXATION SYSTEM (ERPATS)</h1>
             <p>A web-application system that holds a centralized database of all real property units in the municipality where assessment transactions are made easier and more reliable thus keeping together both appraisal and assessment division. It also contains all the records from each revision to make researching easy and more efficient. A system that can also complete the General Revision of real property records more accurately in a shorter period of time.<br>
-            RPATS also connects the Assessor’s Office with the Treasurer’s Office and Accounting Office for an easier, more efficient and credible tax collection.</p>
+            ERPATS also connects the Assessor’s Office with the Treasurer’s Office and Accounting Office for an easier, more efficient and credible tax collection.</p>
             <p>Experience hassle-free real property transactions today!</p>
         </div>
         <div>
