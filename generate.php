@@ -34,7 +34,7 @@ if ($data['request_status'] !== 'Approved') {
 // Load template PDF
 $pdf = new Fpdi();
 $pdf->AddPage();
-$pdf->setSourceFile('request-forms/template.pdf'); // your letterhead
+$pdf->setSourceFile('request-forms/Certificate_Template.pdf'); // your letterhead
 $templateId = $pdf->importPage(1);
 $pdf->useTemplate($templateId, 0, 0, 210); // A4 size width
 
@@ -44,25 +44,34 @@ $pdf->SetTextColor(0, 0, 0);
 $documentType = $data['document_type'];
 
 switch ($documentType) {
-    case 'Barangay Indigency':
-        // Overlay text — adjust positions as needed
-        $pdf->SetXY(80, 50);
-        $pdf->SetFont('Times', 'B', 14);
-        $pdf->Cell(0, 10, 'CERTIFICATE OF INDIGENCY', 0, 1, 'C');
+    case 'Certificate of No Property':
+        // Overlay text
         $pdf->SetFont('Times', '', 12);
-        $pdf->SetXY(80, 50);
-        $pdf->MultiCell(115, 8, "\n\nTO WHOM IT MAY CONCERN:\n\nThis is to certify that {$data['full_name']}, {$data['age']} years old, {$data['civil_status']}, and a resident of {$data['zone']}, Barangay Ambolong, Aroroy, Masbate, is part of the indigent families in this barangay as per records of this office.\n\nThis certification is issued upon request of the above-named individual for the purpose of {$data['purpose']}.\n\nIssued this " . date("jS \of F Y") . " at Barangay Ambolong, Aroroy, Masbate.", 0, 'J');
+        $pdf->SetXY(25, 65);
+        $pdf->MultiCell(160, 7, "\n\nTO WHOM IT MAY CONCERN:\n\nThis is to certify, as per records of this office, that {$data['full_name']}, of {$data['barangay']}, Aroroy, Masbate is not a declared real property owner in the Municipality of Aroroy\n\nThis certification is issued upon the request of the herein interested party for the purpose of {$data['purpose']}.\n\nIssued this " . date("jS \of F Y") . " at Barangay Ambolong, Aroroy, Masbate.", 0, 'J');
 
         // Signature placeholder
         $pdf->SetFont('Times', 'B', 14);
-        $pdf->SetXY(80, 180);
-        $pdf->Cell(0, 10, "ALDRIN P. CALO", 0, 1, 'L');
+        $pdf->SetXY(120, 165);
+        $pdf->Cell(0, 10, "Engr. REX R. CODILLA", 0, 1, 'L');
         $pdf->SetFont('Times', '', 12);
-        $pdf->SetX(80);
-        $pdf->Cell(0, 5, "Punong Barangay", 0, 1, 'L');
+        $pdf->SetXY(130, 172);
+        $pdf->Cell(0, 5, "Municipal Assessor", 0, 1, 'L');
+
+        $pdf->SetFont('Times', '', 10);
+        $pdf->SetXY(25, 180);
+        $pdf->Cell(0, 5, "NOT VALID WITHOUT", 0, 1, 'L');
+        $pdf->SetXY(31, 185);
+        $pdf->Cell(0, 5, "OFFICIAL SEAL", 0, 1, 'L');
+        $pdf->SetFont('Times', '', 10);
+        $pdf->SetXY(25, 200);
+        $pdf->Cell(0, 5, "PAID UNDER OR. NO.: {$data['or_no']}", 0, 1, 'L');
+        $pdf->SetX(25, 203);
+        $pdf->Cell(0, 5, "DATED: " . date("F j, Y") . "", 0, 1, 'L');
+
 
         // Output to browser
-        $pdf->Output('I', 'Certificate_of_Indigency.pdf');
+        $pdf->Output('I', 'Certificate_of_No Property.pdf');
         break;
 
     case 'Barangay Clearance':

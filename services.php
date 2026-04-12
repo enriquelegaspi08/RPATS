@@ -126,14 +126,14 @@ session_start(); // Always start session before any output
                             <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
                         </div>
                         <div class="modal-body">
-                            <input type="hidden" name="document_type" value="Barangay Indigency">
+                            <input type="hidden" name="document_type" value="Certificate of No Property">
                             <div class="mb-3">
                                 <label class="form-label">Full Name</label>
                                 <input type="text" class="form-control" name="full_name" required>
                             </div>
                             <div class="mb-3">
                                 <label class="form-label">Barangay</label>
-                                <select class="form-control" name="zone" required>
+                                <select class="form-control" name="barangay" required>
                                     <option value="" disabled selected>Click to Select</option>
                                     <option value="Poblacion">Poblacion</option>
                                     <option value="Ambolong">Ambolong</option>
@@ -191,6 +191,10 @@ session_start(); // Always start session before any output
                                     <option value="Scholarship Application">Scholarship Application</option>
                                     <option value="to whatever purpose this may serve">Any Purpose</option>
                                 </select>
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                    <label for="date_requested" class="form-label">Date of Request:</label>
+                                    <input type="date" name="date_requested" class="form-control" required>
                             </div>
                         </div>
                         <div class="modal-footer">

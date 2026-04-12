@@ -9,7 +9,7 @@ if (!isset($_SESSION['account_type']) || $_SESSION['account_type'] !== 'admin') 
 }
 
 // Fetch all document requests
-$stmt = $pdo->query("SELECT id, full_name, document_type, request_status, submitted_at FROM document_requests ORDER BY submitted_at DESC");
+$stmt = $pdo->query("SELECT id, full_name, document_type, or_no, date_requested, request_status FROM document_requests ORDER BY date_requested DESC");
 $requests = $stmt->fetchAll(PDO::FETCH_ASSOC);
 ?>
 
@@ -46,6 +46,7 @@ $requests = $stmt->fetchAll(PDO::FETCH_ASSOC);
                         <th class="text-nowrap">Date Requested</th>
                         <th class="text-nowrap">Full Name</th>
                         <th class="text-nowrap">Document Type</th>
+                        <th class="text-nowrap">OR No.</th>
                         <th class="text-nowrap">Status</th>
                         <th class="text-nowrap">Action</th>
                     </tr>
@@ -54,9 +55,10 @@ $requests = $stmt->fetchAll(PDO::FETCH_ASSOC);
                     <?php if (count($requests) > 0): ?>
                         <?php foreach ($requests as $row): ?>
                             <tr>
-                                <td><?= date("M d, Y h:i A", strtotime($row['submitted_at'])) ?></td>
+                                <td><?= date("M d, Y h:i A", strtotime($row['date_requested'])) ?></td>
                                 <td><?= htmlspecialchars($row['full_name']) ?></td>
                                 <td><?= htmlspecialchars($row['document_type']) ?></td>
+                                <td><?= htmlspecialchars($row['or_no']) ?></td>
                                 <td>
                                     <?php
                                     $status = $row['request_status'];
@@ -98,7 +100,7 @@ $requests = $stmt->fetchAll(PDO::FETCH_ASSOC);
                                                 <?php foreach ($details as $field => $value): ?>
                                                     <?php
                                                     // Skip unneeded internal fields
-                                                    if (in_array($field, ['id', 'user_id', 'submitted_at'])) continue;
+                                                    if (in_array($field, ['id', 'user_id', 'date_requested'])) continue;
                                                     // Format field names nicely
                                                     $label = ucwords(str_replace('_', ' ', $field));
                                                     ?>
@@ -109,7 +111,7 @@ $requests = $stmt->fetchAll(PDO::FETCH_ASSOC);
                                                 <?php endforeach; ?>
                                                 <div class="col-12">
                                                     <label class="form-label"><strong>Date Submitted:</strong></label>
-                                                    <div class="border rounded p-2 bg-light"><?= date("M d, Y h:i A", strtotime($details['submitted_at'])) ?></div>
+                                                    <div class="border rounded p-2 bg-light"><?= date("M d, Y h:i A", strtotime($details['date_requested'])) ?></div>
                                                 </div>
                                             </div>
                                         </div>
@@ -131,7 +133,6 @@ $requests = $stmt->fetchAll(PDO::FETCH_ASSOC);
         </div>
     </div>
 
-    <?php include 'footer.php'; ?>
     <script src="js/bootstrap.bundle.min.js"></script>
 </body>
 

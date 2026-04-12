@@ -344,9 +344,9 @@ function viewProperty(id) {
             html += `
                 <tr>
                     <td>${row.sub_class}</td>
-                    <td>${row.unit_value}</td>
+                    <td>₱${row.unit_value.toLocaleString()}</td>
                     <td>${row.sub_area}</td>
-                    <td>${row.sub_mv}</td>
+                    <td>₱${row.sub_mv.toLocaleString()}</td>
                 </tr>
             `;
         });
@@ -355,7 +355,7 @@ function viewProperty(id) {
         let assessmentHtml = '';
         data.assessment.forEach(row => {
                 assessmentHtml += `<tr>
-                    <td>${row.act_use}</td>
+                    <td>${rpu_class}</td>
                     <td>₱${row.adj_market_value.toLocaleString()}</td>
                     <td>${row.ass_level*100}%</td>
                     <td><strong>₱${row.assessed_value.toLocaleString()}</strong></td>
