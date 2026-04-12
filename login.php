@@ -88,8 +88,8 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
 
 		button {
 			border-radius: 20px;
-			border: 1px solid #2f52a3;
-			background-color: #2f52a3;
+			border: 1px solid #0d6efd;
+			background-color: #0d6efd;
 			color: #fff;
 			font-size: 12px;
 			font-weight: bold;
@@ -173,7 +173,7 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
 		}
 
 		.overlay {
-			background: #2f52a3;
+			background: #0d6efd;
 			color: #fff;
 			position: relative;
 			left: -100%;
@@ -251,7 +251,7 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
             }
 
             .toggle-buttons {
-                background-color: #2f52a3;
+                background-color: #0d6efd;
                 border-radius: 30px;
                 display: flex;
                 gap: 10px;
@@ -273,7 +273,7 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
 
             .toggle-btn.active {
                 background-color: #fff;
-                color: #2f52a3;
+                color: #0d6efd;
             }
         }
 	</style>
