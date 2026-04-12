@@ -17,17 +17,17 @@
                     <a class="nav-link d-flex align-items-center gap-2" href="index.php">
                         <img src="icons/home.png" alt="Home"> HOME
                     </a>
-                </li>
-                <li class="nav-item">
-                    <a class="nav-link d-flex align-items-center gap-2" href="records.php">
-                        <img src="icons/database.png" alt="Contact"> RECORDS
-                    </a>
-                </li>
+                </li>                
                 <li class="nav-item">
                     <a class="nav-link d-flex align-items-center gap-2" href="services.php">
                         <img src="icons/services.png" alt="Services"> FRONTLINE SERVICES
                     </a>
                 </li>
+                <?php if (isset($_SESSION['account_type']) && $_SESSION['account_type'] === 'admin'): ?>
+                    <a class="nav-link d-flex align-items-center gap-2" href="records.php">
+                        <img src="icons/database.png" alt="Records"> RECORDS
+                    </a>
+                <?php endif; ?>
                 <?php if (isset($_SESSION['account_type']) && $_SESSION['account_type'] === 'admin'): ?>
                     <a class="nav-link d-flex align-items-center gap-2" href="owners.php">
                         <img src="icons/entities.png" alt="Owners"> ENTITIES

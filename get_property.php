@@ -18,7 +18,8 @@ try {
             CONCAT(p.brgy_code, '-', p.arp_no) AS arp_no,
             CONCAT(p.brgy_code, '-', p.pin) AS pin,
             p.area,
-            p.market_value,
+            p.class_id,
+            p.adj_market_value,
             p.assessed_value,
 
             o.owner,
@@ -51,13 +52,24 @@ try {
 
     // APPRAISAL
     $app = $pdo->prepare("
-        SELECT sub_class, unit_value, sub_area, sub_mv 
+        SELECT sub_class, unit_value, sub_area, sub_mv
         FROM land_appraisal 
         WHERE property_id = ?
     ");
     $app->execute([$id]);
 
     $data['appraisal'] = $app->fetchAll(PDO::FETCH_ASSOC);
+
+    // ASSESSMENT
+    $app = $pdo->prepare("
+        SELECT p.act_use, p.adj_market_value, p.assessed_value, a.ass_level 
+        FROM properties p
+        LEFT JOIN land_appraisal a ON p.id = a.property_id
+        WHERE p.id = ?
+    ");
+    $app->execute([$id]);
+
+    $data['assessment'] = $app->fetchAll(PDO::FETCH_ASSOC);
 
     echo json_encode($data);
 

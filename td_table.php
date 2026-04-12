@@ -41,7 +41,8 @@ $stmt = $pdo->prepare("
     SELECT 
         p.id,
         p.td_no,
-        CONCAT(p.brgy_code, '-', p.arp_no) AS arp_no,
+        CONCAT(p.brgy_code, '-', p.pin) AS pin,
+        CONCAT(p.brgy_code, '-', p.arp_no) AS arp_no,        
         p.adj_market_value,
         p.assessed_value,
         o.owner,
@@ -60,6 +61,7 @@ $data = $stmt->fetchAll(PDO::FETCH_ASSOC);
     <thead class="table-light text-center">
         <tr>
             <th>TD No.</th>
+            <th>PIN</th>
             <th>ARP No.</th>
             <th>Owner</th>
             <th>Admin</th>
@@ -74,6 +76,7 @@ $data = $stmt->fetchAll(PDO::FETCH_ASSOC);
             <?php foreach ($data as $r): ?>
             <tr>
                 <td class="text-center"><?= htmlspecialchars($r['td_no']) ?></td>
+                <td class="text-center"><?= htmlspecialchars($r['pin']) ?></td>
                 <td class="text-center"><?= htmlspecialchars($r['arp_no']) ?></td>
                 <td><?= htmlspecialchars($r['owner']) ?></td>
                 <td><?= htmlspecialchars($r['admin']) ?></td>

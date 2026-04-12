@@ -107,65 +107,113 @@ if (!isset($_GET['view'])) {
                 <!-- TABS -->
                 <ul class="nav nav-tabs">
                     <li class="nav-item">
-                        <button class="nav-link active" data-bs-toggle="tab" data-bs-target="#tab1">Description</button>
+                        <button class="nav-link active" data-bs-toggle="tab" data-bs-target="#tabDescription">Description</button>
                     </li>
                     <li class="nav-item">
-                        <button class="nav-link" data-bs-toggle="tab" data-bs-target="#tab2">Appraisal</button>
+                        <button class="nav-link" data-bs-toggle="tab" data-bs-target="#tabAppraisal">Appraisal</button>
+                    </li>
+                    <li class="nav-item">
+                            <button class="nav-link" data-bs-toggle="tab" data-bs-target="#tabAssessment">Assessment</button>
                     </li>
                 </ul>
 
-                <div class="tab-content mt-3">
+                <div class="tab-content mt-3 border p-3 bg-white">
+                    <!-- TAB 1: PROPERTY DESCRIPTION (DYNAMIC) -->
+                    <div class="tab-pane fade show active" id="tabDescription">
 
-                    <!-- DESCRIPTION -->
-                    <div id="section_land" class="tab-pane fade show active" id="tab1">
-                                <h6 class="text-success border-bottom pb-2 mb-3">Land Boundaries & Details</h6>
-                                <div class="row">
-                                    <div class="col-md-4 mb-2">
-                                        <label class="form-label text-muted">Barangay</label>
-                                        <input type="text" id="view_barangay" class="form-control" readonly>
-                                    </div>
-                                    <div class="col-md-4 mb-2">
-                                        <label class="form-label text-muted">Total Area (sqm)</label>
-                                        <input type="text" id="view_area" class="form-control" readonly>
-                                    </div>
-                                    <div class="col-md-4 mb-2">
-                                        <label class="form-label text-muted">Title No.</label>
-                                        <input type="text" id="view_ct_no" class="form-control" readonly>
-                                    </div>
+                        <!-- LAND FIELDS -->
+                        <div id="section_land" class="dynamic-section d-none">                            
+                            <div class="row">
+                                <div class="col-md-4 mb-2">
+                                    <label class="form-label text-muted">Barangay</label>
+                                    <input type="text" id="view_barangay" class="form-control" readonly>
                                 </div>
-                                <div class="row mt-2">
-                                    <div class="col-md-3">
-                                        <label class="form-label text-muted">North Boundary</label>
-                                        <input type="text" id="view_bound_north" class="form-control" readonly>
-                                    </div>
-                                    <div class="col-md-3">
-                                        <label class="form-label text-muted">East Boundary</label>
-                                        <input type="text" id="view_bound_east" class="form-control" readonly>
-                                    </div>
-                                    <div class="col-md-3">
-                                        <label class="form-label text-muted">South Boundary</label>
-                                        <input type="text" id="view_bound_south" class="form-control" readonly>
-                                    </div>
-                                    <div class="col-md-3">
-                                        <label class="form-label text-muted">West Boundary</label>
-                                        <input type="text" id="view_bound_west" class="form-control" readonly>
-                                    </div>
+                                <div class="col-md-4 mb-2">
+                                    <label class="form-label text-muted">Total Area (sqm)</label>
+                                    <input type="text" id="view_area" class="form-control" readonly>
+                                </div>
+                                <div class="col-md-4 mb-2">
+                                    <label class="form-label text-muted">Title No.</label>
+                                    <input type="text" id="view_ct_no" class="form-control" readonly>
                                 </div>
                             </div>
+                            <div class="row mt-2">
+                                <div class="col-md-3">
+                                    <label class="form-label text-muted">North Boundary</label>
+                                    <input type="text" id="view_bound_north" class="form-control" readonly>
+                                </div>
+                                <div class="col-md-3">
+                                    <label class="form-label text-muted">East Boundary</label>
+                                    <input type="text" id="view_bound_east" class="form-control" readonly>
+                                </div>
+                                <div class="col-md-3">
+                                    <label class="form-label text-muted">South Boundary</label>
+                                    <input type="text" id="view_bound_south" class="form-control" readonly>
+                                </div>
+                                <div class="col-md-3">
+                                    <label class="form-label text-muted">West Boundary</label>
+                                    <input type="text" id="view_bound_west" class="form-control" readonly>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- BUILDING FIELDS -->
+                        <div id="section_building" class="dynamic-section d-none">
+                            <h6 class="text-primary border-bottom pb-2 mb-3">Building Structure Details</h6>
+                            <div class="row">
+                                <div class="col-md-4 mb-2">
+                                    <label class="form-label text-muted">No. of Storeys</label>
+                                    <input type="text" id="view_bldg_storeys" class="form-control" readonly>
+                                </div>
+                                <div class="col-md-4 mb-2">
+                                    <label class="form-label text-muted">Roof Material</label>
+                                    <input type="text" id="view_bldg_roof" class="form-control" readonly>
+                                </div>
+                                <div class="col-md-4 mb-2">
+                                    <label class="form-label text-muted">Floor Area (sqm)</label>
+                                    <input type="text" id="view_bldg_area" class="form-control" readonly>
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+  
 
                     <!-- APPRAISAL -->
-                    <div class="tab-pane fade" id="tab2">
-                        <table class="table table-bordered">
-                            <thead>
-                                <tr>
-                                    <th>Sub Class</th>
-                                    <th>Unit Value</th>
-                                    <th>Area</th>
-                                    <th>Market Value</th>
-                                </tr>
-                            </thead>
-                            <tbody id="appraisalTable"></tbody>
-                        </table>
+                    <div class="tab-pane fade" id="tabAppraisal">
+                        <div class="mb-3">
+                                <strong>Classification:</strong> 
+                                <span id="view_classification" class="badge bg-secondary fs-6"></span>
+                        </div>
+                        <div class="table-responsive">
+                            <table class="table table-bordered">
+                                <thead>
+                                    <tr>
+                                        <th>Sub Class</th>
+                                        <th>Unit Value</th>
+                                        <th>Area</th>
+                                        <th>Market Value</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="appraisalTable"></tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <div class="tab-pane fade" id="tabAssessment">
+                        <div class="table-responsive">
+                            <table class="table table-bordered">
+                                <thead>
+                                    <tr>
+                                        <th>Actual Use</th>
+                                        <th>Market Value</th>
+                                        <th>Assessment Level</th>
+                                        <th>Assessed Value</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="assessmentTable"></tbody>
+                            </table>
+                        </div>
                     </div>
 
                 </div>
@@ -221,29 +269,99 @@ function viewProperty(id) {
         document.getElementById('view_owner').value = data.owner;
         document.getElementById('view_owner_address').value = data.address1;
         document.getElementById('view_admin').value = data.admin;
-        document.getElementById('view_admin_address').value = data.address2;
+        document.getElementById('view_admin_address').value = data.address2
 
-        document.getElementById('view_barangay').value = data.brgy_name;
-        document.getElementById('view_area').value = data.area;
-        document.getElementById('view_ct_no').value = data.ct_no;
-        document.getElementById('view_bound_north').value = data.north;
-        document.getElementById('view_bound_east').value = data.east;
-        document.getElementById('view_bound_south').value = data.south;
-        document.getElementById('view_bound_west').value = data.west;
+        // ALWAYS RESET FIRST
+        document.getElementById('section_land').classList.add('d-none');
+        document.getElementById('section_building').classList.add('d-none');
 
+        // SAFETY CHECK
+        if (data.class_id) {
+
+            // LAND
+            if (data.class_id[1] === 'L') {
+                document.getElementById('section_land').classList.remove('d-none');
+
+                document.getElementById('view_barangay').value = data.brgy_name ?? '';
+                document.getElementById('view_area').value = data.area ?? '';
+                document.getElementById('view_ct_no').value = data.ct_no ?? '';
+                document.getElementById('view_bound_north').value = data.north ?? '';
+                document.getElementById('view_bound_east').value = data.east ?? '';
+                document.getElementById('view_bound_south').value = data.south ?? '';
+                document.getElementById('view_bound_west').value = data.west ?? '';
+            }
+
+            // BUILDING
+            else if (data.class_id[1] === 'B') {
+                document.getElementById('section_building').classList.remove('d-none');
+
+                document.getElementById('view_bldg_storeys').value = data.building?.storeys ?? '';
+                document.getElementById('view_bldg_roof').value = data.building?.roofMaterial ?? '';
+                document.getElementById('view_bldg_area').value = data.building?.floorArea ?? '';
+            }
+        }
+
+        let rpu_class = "";
+        if (data.class_id[0] === "T"){
+            if (data.class_id[2] === 'R'){
+                rpu_class = "RESIDENTIAL";
+            }
+            else if (data.class_id[2] === 'A'){
+                rpu_class = "AGRICULTURAL";
+            }
+            else if (data.class_id[2] === 'C'){
+                rpu_class = "COMMERCIAL";
+            }
+            else if (data.class_id[2] === 'I'){
+                rpu_class = "INDUSTRIAL";
+            }
+            else if (data.class_id[2] === 'M'){
+                rpu_class = "MINERAL";
+            }
+            else if (data.class_id[2] === 'S'){
+                rpu_class = "SPECIAL";
+            }
+        } else if (data.class_id[0] === "E"){
+            if (data.class_id[2] === 'R'){
+                rpu_class = "RELIGIOUS";90
+
+                
+            }
+            else if (data.class_id[2] === 'G'){
+                rpu_class = "GOVERNMENT";
+            }
+            else if (data.class_id[2] === 'E'){
+                rpu_class = "EDUCATION";
+            }
+            else if (data.class_id[2] === 'S'){
+                rpu_class = "SPECIAL";
+            }
+        }
+
+        document.getElementById('view_classification').innerText = rpu_class;
         let html = '';
         data.appraisal.forEach(row => {
             html += `
                 <tr>
                     <td>${row.sub_class}</td>
                     <td>${row.unit_value}</td>
-                    <td>${row.area}</td>
-                    <td>${row.market_value}</td>
+                    <td>${row.sub_area}</td>
+                    <td>${row.sub_mv}</td>
                 </tr>
             `;
         });
-
         document.getElementById('appraisalTable').innerHTML = html;
+
+        let assessmentHtml = '';
+        data.assessment.forEach(row => {
+                assessmentHtml += `<tr>
+                    <td>${row.act_use}</td>
+                    <td>₱${row.adj_market_value.toLocaleString()}</td>
+                    <td>${row.ass_level*100}%</td>
+                    <td><strong>₱${row.assessed_value.toLocaleString()}</strong></td>
+                </tr>`;
+            });
+        document.getElementById('assessmentTable').innerHTML = assessmentHtml;        
 
         new bootstrap.Modal(document.getElementById('viewPropertyModal')).show();
     });
